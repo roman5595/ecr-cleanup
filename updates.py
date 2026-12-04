@@ -1,4 +1,8 @@
+from botocore.config import Config
+
+
 ecs_client = boto3.client('ecs', config=Config(retries={'max_attempts': 10, 'mode': 'standard'}))
+
 
 ECR_IMAGE_PATTERN = re.compile(r"^\d{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com/(.+)$")
 
@@ -64,3 +68,15 @@ def exclude_in_use(repository_name, images, in_use_digests, in_use_tags, categor
         else:
             to_delete.append(img)
     return to_delete
+
+
+    in_use_digests, in_use_tags = get_images_in_use() if cleanup_list else (set(), set())
+
+
+        delete_production = exclude_in_use(repository_name, delete_production, in_use_digests, in_use_tags, "Production")
+
+
+        delete_snapshot = exclude_in_use(repository_name, delete_snapshot, in_use_digests, in_use_tags, "Snapshot")
+
+
+            delete_uncategorized = exclude_in_use(repository_name, delete_uncategorized, in_use_digests, in_use_tags, "Uncategorized")
