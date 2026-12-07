@@ -1,0 +1,16 @@
+# AWS CLI config – skopíruj do $HOME/.aws/config
+# Doplň: <ACCOUNT_ID> (ABB Verify SK, vidíš ho v konzole vpravo hore) a sso_start_url
+# Prihlásenie: aws sso login --profile abb-prod
+# Overenie:    aws sts get-caller-identity --profile abb-prod
+
+[profile abb-prod]
+sso_session = abb
+sso_account_id = <ACCOUNT_ID>
+sso_role_name = verify-dev-prod
+region = us-east-1
+output = json
+
+[sso-session abb]
+sso_start_url = https://XXXX.awsapps.com/start
+sso_region = eu-central-1
+sso_registration_scopes = sso:account:access
